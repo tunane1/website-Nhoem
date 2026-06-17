@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tràn bộ nhớ</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #eeeeee;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
+
+        h1 {
+            position: fixed;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 50px;
+        }
+
+        button {
+            position: absolute;
+            z-index: 1;
+            padding: 15px 30px;
+            font-size: 18px;
+            background-color: #0a2b57;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #1b53a7;
+        }
+
+        .notification {
+            position: absolute;
+            width: 240px;
+            height: 160px;
+            background-color: #FFB6C1;
+            color: black;
+            border-radius: 10px;
+            border: 4px solid white;
+            display: flex;
+            flex-direction: column;
+            box-sizing: border-box;
+            animation: fadeIn .3s ease;
+        }
+
+        .notification-header {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            background: white;
+            padding: 5px;
+            border-radius: 6px 6px 0 0;
+        }
+
+        .notification-header span {
+            flex: 1;
+            text-align: center;
+            color: black;
+            font-weight: bold;
+        }
+
+        .notification p {
+            flex: 1;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 10px;
+            font-size: 18px;
+        }
+
+        .minimize-btn {
+            background: transparent;
+            border: none;
+            color: black;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 5px;
+            margin-left: auto;
+        }
+
+        .minimize-btn:hover {
+            background: rgba(0, 0, 0, .1);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(.5);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Anh có điều muốn nói</h1>
+
+    <button onclick="generateRandomNotifications()">
+        Nhấn đây nè
+    </button>
+
+    <script>
+        const messages = [
+            "Nhớ nhớ nhớ em!"
+        ];
+
+        function generateRandomNotifications() {
+
+            const notificationCount = 100;
+
+            for (let i = 0; i < notificationCount; i++) {
+
+                setTimeout(() => {
+
+                    const notification = document.createElement("div");
+                    notification.className = "notification";
+
+                    const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+
+                    notification.innerHTML = `
+                        <div class="notification-header">
+                            <button class="minimize-btn" onclick="minimizeNotification(this)">–</button>
+                            <span>Tràn ngập bộ</span>
+                        </div>
+                        <p>${randomMessage}</p>
+                    `;
+
+                    const x = Math.random() * (window.innerWidth - 240);
+                    const y = Math.random() * (window.innerHeight - 160);
+
+                    notification.style.left = x + "px";
+                    notification.style.top = y + "px";
+
+                    document.body.appendChild(notification);
+
+                }, i * 200);
+
+            }
+        }
+
+        function minimizeNotification(button) {
+            button.closest(".notification").style.display = "none";
+        }
+    </script>
+
+</body>
+
+</html>
